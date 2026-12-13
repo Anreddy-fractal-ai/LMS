@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Sign in | Leaveflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-art" aria-label="A leave request taking flight">
+      <a class="brand brand-light" href="/" aria-label="Leaveflow home"><span class="brand-mark">L</span>leaveflow</a>
+      <div class="art-copy">
+        <p class="eyebrow">A little breathing room</p>
+        <h1>Make time<br>for what matters.</h1>
+        <p>Leave requests, handled with care.</p>
+      </div>
+      <div class="flight-scene" aria-hidden="true">
+        <span class="flight-trail"></span>
+        <span class="paper-plane"></span>
+        <span class="leave-note"><i></i><i></i><i></i><b>OUT OF OFFICE</b></span>
+        <span class="sun-mark"></span>
+      </div>
+      <span class="art-caption">LESS PAPERWORK. MORE PERSONAL TIME.</span>
+    </section>
+    <section class="login-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">L</span>leaveflow</div>
+      <div class="login-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your space</h2>
+        <p class="muted">Your next chapter can wait until you’re signed in.</p>
+        <div id="login-message" class="form-message" role="alert" aria-live="polite"></div>
+        <form id="login-form">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="you@company.com" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <button class="button button-primary button-wide" type="submit"><span>Continue</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <p class="form-footnote">Secure sign-in · Your account is managed by your organization</p>
+        </form>
+      </div>
+      <div class="login-footer"><span>LEAVEFLOW</span><span>PEOPLE FIRST, ALWAYS</span></div>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

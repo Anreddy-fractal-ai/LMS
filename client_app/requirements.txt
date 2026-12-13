@@ -1,0 +1,6 @@
+Flask==3.0.3
+Flask-Session==0.8.0
+Flask-WTF==1.2.1
+cachelib==0.9.0
+python-dotenv==1.0.1
+requests==2.32.3

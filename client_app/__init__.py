@@ -1,0 +1,1 @@
+"""Browser-facing Flask client package."""

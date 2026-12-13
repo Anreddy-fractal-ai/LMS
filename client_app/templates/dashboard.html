@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>My leave | Leaveflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="dashboard-page" data-role="{{ user.role }}" data-user-name="{{ user.full_name }}">
+  <header class="topbar">
+    <a class="brand" href="/dashboard"><span class="brand-mark">L</span>leaveflow</a>
+    <div class="dynamic-island" id="dynamic-island" role="status" aria-live="polite">
+      <span class="island-dot"></span><span id="island-message">Your people, in motion</span>
+    </div>
+    <div class="account-tools">
+      <div class="avatar" aria-hidden="true">{{ user.full_name[:1] }}</div>
+      <div class="account-name"><strong>{{ user.full_name }}</strong><span>{{ user.role }}</span></div>
+      <button id="logout-button" class="icon-button" type="button" title="Sign out" aria-label="Sign out"><span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="dashboard-wrap">
+    <section class="welcome-row">
+      <div class="welcome-copy">
+        <p class="eyebrow">{{ 'PEOPLE OPERATIONS' if user.role == 'Admin' else 'YOUR TIME, YOUR WAY' }}</p>
+        <h1>{{ 'The team, at a glance.' if user.role == 'Admin' else 'Good to see you, ' }}{% if user.role != 'Admin' %}<span>{{ user.full_name.split(' ')[0] }}.</span>{% endif %}</h1>
+        <p class="muted">{{ 'A clear view of every request, ready for your attention.' if user.role == 'Admin' else 'Make space for the things that matter outside work.' }}</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-ring"></span><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+        <span class="art-card"><i></i><i></i><i></i><b>TAKE A BREATH</b></span>
+        <span class="art-leaf"></span>
+      </div>
+    </section>
+    <section class="stats-row" aria-label="Leave request summary">
+      <div class="stat-item"><span class="stat-label">ALL REQUESTS</span><strong id="stat-total">—</strong><span class="stat-note">on your record</span></div>
+      <div class="stat-item stat-pending"><span class="stat-label">IN REVIEW</span><strong id="stat-pending">—</strong><span class="stat-note">waiting for a decision</span></div>
+      <div class="stat-item stat-approved"><span class="stat-label">APPROVED</span><strong id="stat-approved">—</strong><span class="stat-note">time set aside</span></div>
+      <div class="stat-scribble" aria-hidden="true">make<br>room <span>↗</span></div>
+    </section>
+    <div class="workspace-grid">
+      <section class="request-panel" id="request-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">{{ 'A NEW REQUEST' if user.role == 'Employee' else 'TEAM INBOX' }}</p><h2>{{ 'Plan some time away' if user.role == 'Employee' else 'Requests to review' }}</h2></div>
+          {% if user.role == 'Admin' %}<span class="inbox-mark"><span></span> LIVE INBOX</span>{% endif %}
+        </div>
+        {% if user.role == 'Employee' %}
+        <form id="leave-form" class="leave-form">
+          <input id="request-id" type="hidden">
+          <div class="field-row">
+            <div class="field"><label for="leave-type">Leave type</label><select id="leave-type" required><option value="">Choose a reason</option><option>Annual</option><option>Sick</option><option>Personal</option><option>Family</option><option>Other</option></select></div>
+            <div class="field"><label for="start-date">First day</label><input id="start-date" type="date" required></div>
+            <div class="field"><label for="end-date">Last day</label><input id="end-date" type="date" required></div>
+          </div>
+          <div class="field"><label for="reason">A note for your manager</label><textarea id="reason" rows="3" maxlength="1000" placeholder="Add a little context (optional details are fine)" required></textarea></div>
+          <div class="form-actions"><p class="form-hint">You can edit or cancel while your request is pending.</p><button class="button button-primary" id="submit-leave" type="submit"><span>Send request</span><span aria-hidden="true">↗</span></button></div>
+        </form>
+        {% else %}
+        <div class="admin-tools"><label class="filter-label" for="status-filter">FILTER BY STATUS</label><select id="status-filter"><option value="">All requests</option><option>Pending</option><option>Approved</option><option>Rejected</option></select><button class="button button-quiet" id="refresh-button" type="button">Refresh list <span aria-hidden="true">↻</span></button></div>
+        {% endif %}
+        <div class="table-heading"><h3>{{ 'Your requests' if user.role == 'Employee' else 'Request history' }}</h3><span id="request-count" class="count-label">Loading…</span><span id="cache-indicator" class="cache-indicator" aria-label="API cache result"></span></div>
+        <div class="table-scroll">
+          <table class="request-table">
+            <thead><tr>{% if user.role == 'Admin' %}<th>EMPLOYEE</th>{% endif %}<th>TIME AWAY</th><th>DATES</th><th>STATUS</th><th>{{ 'NOTE' if user.role == 'Employee' else 'DECISION' }}</th></tr></thead>
+            <tbody id="leave-rows"><tr><td class="loading-cell" colspan="5">Loading requests…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="side-note">
+        <div class="note-topline"><span class="note-label">A SMALL REMINDER</span><span class="note-star" aria-hidden="true">✳</span></div>
+        <div class="note-illustration" aria-hidden="true"><span class="note-sun"></span><span class="note-hill hill-one"></span><span class="note-hill hill-two"></span><span class="note-person"></span></div>
+        <h3>{{ 'Good decisions make good days.' if user.role == 'Admin' else 'Rest is part of the work.' }}</h3>
+        <p>{{ 'A thoughtful reply helps your team plan with confidence.' if user.role == 'Admin' else 'A clear note helps your team plan around your time away.' }}</p>
+        <span class="note-signoff">{{ 'PEOPLE FIRST, ALWAYS' if user.role == 'Admin' else 'YOU HAVE EARNED IT' }}</span>
+      </aside>
+    </div>
+  </main>
+  <div id="toast-message" class="toast-message" role="status" aria-live="polite"></div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
