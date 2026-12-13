@@ -135,7 +135,9 @@ def create_leave():
         return jsonify(error="Authentication is required."), 401
     if employee.role != "Employee":
         return jsonify(error="Only employees can submit leave requests."), 403
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="Request body must be a JSON object."), 400
     try:
         values = read_employee_fields(payload)
     except ValueError as error:
@@ -182,7 +184,9 @@ def update_leave(request_id):
     if leave_request.status != "Pending":
         return jsonify(error="Only pending requests can be edited."), 400
 
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="Request body must be a JSON object."), 400
     try:
         values = read_employee_fields(payload, existing=leave_request)
     except ValueError as error:
@@ -240,10 +244,12 @@ def decide_leave(request_id):
     if leave_request.status != "Pending":
         return jsonify(error="Only pending requests can be decided."), 400
 
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="Request body must be a JSON object."), 400
     decision = payload.get("status")
     comment = payload.get("admin_comment")
-    if decision not in VALID_DECISIONS:
+    if not isinstance(decision, str) or decision not in VALID_DECISIONS:
         return jsonify(error="Status must be Approved or Rejected."), 400
     if comment is not None and (not isinstance(comment, str) or len(comment) > 1000):
         return jsonify(error="Administrator comment must be 1000 characters or fewer."), 400

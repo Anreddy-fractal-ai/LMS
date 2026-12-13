@@ -10,7 +10,9 @@ auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
 @auth_bp.post("/login")
 def login():
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="Email and password are required."), 400
     email = payload.get("email", "")
     password = payload.get("password", "")
     if not isinstance(email, str) or not isinstance(password, str):

@@ -157,3 +157,13 @@ def test_decision_rejects_invalid_status(client, headers, users, leave_request):
     )
 
     assert response.status_code == 400
+
+
+def test_decision_rejects_non_string_status(client, headers, users, leave_request):
+    response = client.patch(
+        "/api/leaves/{}/decision".format(leave_request),
+        headers=headers(users["admin"]),
+        json={"status": ["Approved"]},
+    )
+
+    assert response.status_code == 400
