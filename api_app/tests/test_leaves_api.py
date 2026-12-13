@@ -50,6 +50,14 @@ def test_end_date_before_start_date_is_rejected(client, headers, users):
     assert "before" in response.json["error"].lower()
 
 
+def test_database_uses_two_related_business_tables(app, users, leave_request):
+    with app.app_context():
+        assert set(db.metadata.tables) == {"employees", "leave_requests"}
+        leave = db.session.get(LeaveRequest, leave_request)
+        assert leave.employee.id == users["employee"]
+        assert leave in leave.employee.leave_requests
+
+
 def test_employee_cannot_get_another_employees_request(client, headers, users, leave_request):
     response = client.get(
         "/api/leaves/{}".format(leave_request), headers=headers(users["other"])
@@ -86,6 +94,29 @@ def test_employee_cannot_change_status_or_admin_comment(app, client, headers, us
         assert leave.admin_comment is None
 
 
+def test_owner_can_update_pending_request(client, headers, users, leave_request):
+    response = client.patch(
+        "/api/leaves/{}".format(leave_request),
+        headers=headers(users["employee"]),
+        json={"reason": "Updated family plans", "end_date": "2027-01-13"},
+    )
+
+    assert response.status_code == 200
+    assert response.json["reason"] == "Updated family plans"
+    assert response.json["end_date"] == "2027-01-13"
+    assert response.json["status"] == "Pending"
+
+
+def test_owner_can_cancel_pending_request(app, client, headers, users, leave_request):
+    response = client.delete(
+        "/api/leaves/{}".format(leave_request), headers=headers(users["employee"])
+    )
+
+    assert response.status_code == 200
+    with app.app_context():
+        assert db.session.get(LeaveRequest, leave_request) is None
+
+
 def test_admin_can_decide_pending_request(app, client, headers, users, leave_request):
     response = client.patch(
         "/api/leaves/{}/decision".format(leave_request),
@@ -98,6 +129,24 @@ def test_admin_can_decide_pending_request(app, client, headers, users, leave_req
     assert response.json["admin_comment"] == "Enjoy the time away."
     with app.app_context():
         assert db.session.get(LeaveRequest, leave_request).status == "Approved"
+
+
+def test_admin_cannot_decide_a_request_twice(client, headers, users, leave_request):
+    admin_headers = headers(users["admin"])
+    first = client.patch(
+        "/api/leaves/{}/decision".format(leave_request),
+        headers=admin_headers,
+        json={"status": "Rejected"},
+    )
+    second = client.patch(
+        "/api/leaves/{}/decision".format(leave_request),
+        headers=admin_headers,
+        json={"status": "Approved"},
+    )
+
+    assert first.status_code == 200
+    assert second.status_code == 400
+    assert second.json["error"] == "Only pending requests can be decided."
 
 
 def test_decision_rejects_invalid_status(client, headers, users, leave_request):

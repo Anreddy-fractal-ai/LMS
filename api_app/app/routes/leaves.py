@@ -33,7 +33,10 @@ def read_employee_fields(payload, existing=None):
 
     values = {}
     for field in EMPLOYEE_FIELDS:
-        value = payload.get(field, getattr(existing, field, None))
+        if field not in payload and existing is not None:
+            values[field] = getattr(existing, field)
+            continue
+        value = payload.get(field)
         if field in {"leave_type", "reason"}:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError("Leave type and reason are required.")
