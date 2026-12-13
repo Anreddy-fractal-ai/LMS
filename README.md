@@ -102,19 +102,47 @@ The suite currently has 21 tests covering login success/failure, hashed password
 
 ## Evidence
 
-The checked-in evidence folder contains screenshots of the login screen, employee workflow, administrator workflow, cache behavior, and Git commit graph, plus a short demo clip:
+The checked-in evidence folder contains the actual browser captures, sanitized logs, test run and a short workflow recording.
 
-- [Login screen](docs/evidence/login.png)
-- [Mobile login screen](docs/evidence/mobile-login.png)
-- [Employee request workflow](docs/evidence/employee-workflow.png)
-- [Mobile employee dashboard](docs/evidence/mobile-dashboard.png)
-- [Administrator review workflow](docs/evidence/admin-workflow.png)
-- [Cache hit](docs/evidence/cache-hit.png)
-- [Post-approval cache invalidation](docs/evidence/cache-invalidation.png)
-- [Git commit graph](docs/evidence/git-history.png)
-- [Sanitized application logs](docs/evidence/logs.png)
-- [Demo video](docs/evidence/leaveflow-demo.mp4)
-- [Pytest output](docs/evidence/test-results.txt)
+**Login screen, desktop**
+
+![Leaveflow login screen on desktop](docs/evidence/login.png)
+
+**Login screen, mobile**
+
+![Leaveflow login screen on mobile](docs/evidence/mobile-login.png)
+
+**Employee request submitted**
+
+![Employee dashboard showing a submitted pending request](docs/evidence/employee-workflow.png)
+
+**Employee dashboard, mobile**
+
+![Employee leave dashboard on a mobile viewport](docs/evidence/mobile-dashboard.png)
+
+**Administrator approval completed**
+
+![Administrator dashboard showing the approved request](docs/evidence/admin-workflow.png)
+
+**Cache hit before mutation**
+
+![Administrator list served from cache](docs/evidence/cache-hit.png)
+
+**Fresh cache read after approval**
+
+![Administrator list refreshed after the decision](docs/evidence/cache-invalidation.png)
+
+**Committed Git history**
+
+![Git milestone graph](docs/evidence/git-history.png)
+
+**Sanitized structured application logs**
+
+![JSON application event logs](docs/evidence/logs.png)
+
+**Workflow video:** [Watch the employee-to-admin demo](docs/evidence/leaveflow-demo.webm)
+
+**Automated test result:** [21 passing pytest cases](docs/evidence/test-results.txt)
 
 Recreate the evidence with Google Chrome or Chromium installed:
 
