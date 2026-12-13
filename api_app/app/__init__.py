@@ -60,5 +60,8 @@ def create_app(test_config=None):
         db.session.rollback()
         return jsonify(error="An unexpected server error occurred."), 500
 
-    app.logger.info("API application started", extra={"event": "application_started"})
+    app.logger.info(
+        "API application started",
+        extra={"event": "application_started", "environment": os.getenv("APP_ENV", "development")},
+    )
     return app

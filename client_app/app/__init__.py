@@ -48,7 +48,10 @@ def create_app(test_config=None):
             return jsonify(error="Your session check expired. Refresh the page and try again."), 400
         return "The form session expired. Refresh the page and try again.", 400
 
-    app.logger.info("Client application started", extra={"event": "application_started"})
+    app.logger.info(
+        "Client application started",
+        extra={"event": "application_started", "environment": os.getenv("APP_ENV", "development")},
+    )
     return app
 
 
