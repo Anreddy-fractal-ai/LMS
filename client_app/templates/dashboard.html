@@ -55,7 +55,7 @@
             <div class="field"><label for="start-date">First day</label><input id="start-date" type="date" required></div>
             <div class="field"><label for="end-date">Last day</label><input id="end-date" type="date" required></div>
           </div>
-          <div class="field"><label for="reason">A note for your manager</label><textarea id="reason" rows="3" maxlength="1000" placeholder="Add a little context (optional details are fine)" required></textarea></div>
+          <div class="field"><label for="reason">A note for your manager</label><textarea id="reason" rows="3" maxlength="1000" placeholder="Add a little context about your time away" required></textarea></div>
           <div class="form-actions"><p class="form-hint">You can edit or cancel while your request is pending.</p><button class="button button-primary" id="submit-leave" type="submit"><span>Send request</span><span aria-hidden="true">↗</span></button></div>
         </form>
         {% else %}
@@ -78,6 +78,7 @@
       </aside>
     </div>
   </main>
+  <div id="celebration" class="celebration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div id="toast-message" class="toast-message" role="status" aria-live="polite"></div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

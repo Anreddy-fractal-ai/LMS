@@ -165,10 +165,22 @@ a { color: inherit; text-decoration: none; }
 .toast-message { position: fixed; z-index: 10; right: 24px; bottom: 24px; max-width: min(360px, calc(100vw - 40px)); border-radius: 8px; background: var(--green-dark); color: white; padding: 13px 17px; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s, transform .25s; }
 .toast-message.toast-visible { opacity: 1; transform: translateY(0); }
 .toast-message.toast-error { background: #9c4a3e; }
+.celebration { position: fixed; z-index: 9; top: 39%; left: 50%; pointer-events: none; }
+.celebration span { position: absolute; width: 8px; height: 15px; border-radius: 2px; opacity: 0; }
+.celebration span:nth-child(1) { --burst-x: -105px; --burst-y: -68px; background: var(--coral); }
+.celebration span:nth-child(2) { --burst-x: -72px; --burst-y: -112px; background: var(--lime); transform: rotate(38deg); }
+.celebration span:nth-child(3) { --burst-x: -25px; --burst-y: -86px; background: var(--sky); }
+.celebration span:nth-child(4) { --burst-x: 22px; --burst-y: -115px; background: var(--coral); transform: rotate(55deg); }
+.celebration span:nth-child(5) { --burst-x: 72px; --burst-y: -83px; background: var(--lime); }
+.celebration span:nth-child(6) { --burst-x: 102px; --burst-y: -34px; background: var(--sky); transform: rotate(27deg); }
+.celebration span:nth-child(7) { --burst-x: -89px; --burst-y: -17px; background: var(--mint); transform: rotate(68deg); }
+.celebration span:nth-child(8) { --burst-x: 55px; --burst-y: -27px; background: var(--coral); transform: rotate(82deg); }
+.celebration-active span { animation: confetti-burst 1s cubic-bezier(.15,.7,.2,1) forwards; }
 
 @keyframes plane-drift { 0%, 100% { transform: translate(0, 0) rotate(-16deg); } 50% { transform: translate(-13px, 10px) rotate(-11deg); } }
 @keyframes note-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @keyframes spark-turn { to { rotate: 360deg; } }
+@keyframes confetti-burst { 0% { opacity: 0; translate: 0 0; rotate: 0; } 18% { opacity: 1; } 100% { opacity: 0; translate: var(--burst-x) var(--burst-y); rotate: 260deg; } }
 
 @media (max-width: 900px) {
   .login-shell { grid-template-columns: minmax(300px, .9fr) 1.1fr; }
@@ -190,7 +202,7 @@ a { color: inherit; text-decoration: none; }
   .topbar > .brand { font-size: 16px; }
   .dynamic-island { left: 53%; min-width: 34px; width: 34px; padding: 0; }
   .dynamic-island #island-message { display: none; }
-  .dynamic-island.island-open { left: 50%; width: min(280px, 62vw); padding: 0 14px; }
+  .dynamic-island.island-open { left: 54%; width: min(136px, 35vw); padding: 0 10px; }
   .dynamic-island.island-open #island-message { display: inline; white-space: nowrap; }
   .account-name { display: none; }
   .dashboard-wrap { width: 90vw; padding-top: 26px; }

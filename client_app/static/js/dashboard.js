@@ -15,7 +15,13 @@ $(function () {
 
   function announce(message, kind) {
     const $island = $("#dynamic-island");
-    $("#island-message").text(message);
+    const compactMessage = {
+      "Your request is on its way": "Request sent",
+      "A little time, approved": "Approved",
+      "Decision sent with care": "Decision sent",
+      "Request cancelled": "Cancelled",
+    }[message] || message;
+    $("#island-message").text(window.matchMedia("(max-width: 680px)").matches ? compactMessage : message);
     $island.toggleClass("island-success", kind === "success").addClass("island-open");
     window.clearTimeout(islandTimer);
     islandTimer = window.setTimeout(function () {
@@ -28,6 +34,17 @@ $(function () {
     const $toast = $("#toast-message");
     $toast.text(message).toggleClass("toast-error", kind === "error").addClass("toast-visible");
     window.setTimeout(function () { $toast.removeClass("toast-visible toast-error"); }, 3000);
+  }
+
+  function celebrateApproval() {
+    const $celebration = $("#celebration");
+    $celebration.removeClass("celebration-active");
+    window.requestAnimationFrame(function () {
+      $celebration.addClass("celebration-active");
+      window.setTimeout(function () {
+        $celebration.removeClass("celebration-active");
+      }, 1200);
+    });
   }
 
   function statusBadge(status) {
@@ -150,6 +167,7 @@ $(function () {
         contentType: "application/json",
         data: JSON.stringify({ status: decision, admin_comment: comment }),
       }).done(function () {
+        if (decision === "Approved") celebrateApproval();
         announce(decision === "Approved" ? "A little time, approved" : "Decision sent with care", "success");
         showToast("Request " + decision.toLowerCase() + ".", "success");
         loadLeaves();

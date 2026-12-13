@@ -98,7 +98,7 @@ Tests use pytest and Flask's test client. API tests create an isolated SQLite da
 pytest -v
 ```
 
-The suite currently has 19 tests covering login success/failure, hashed passwords, two-table relationships, create/list/read/update/delete, input/date validation, employee ownership and role restrictions, admin decisions and state transitions, cache hit/invalidation, client redirects, CSRF, server-side token storage, and logout. See [the recorded test result](docs/evidence/test-results.txt).
+The suite currently has 21 tests covering login success/failure, hashed passwords, two-table relationships, create/list/read/update/delete, input/date validation, employee ownership and role restrictions, admin decisions and state transitions, cache hit/invalidation, client redirects, CSRF, server-side token storage, and logout. See [the recorded test result](docs/evidence/test-results.txt).
 
 ## Evidence
 
@@ -110,16 +110,26 @@ The checked-in evidence folder contains screenshots of the login screen, employe
 - [Mobile employee dashboard](docs/evidence/mobile-dashboard.png)
 - [Administrator review workflow](docs/evidence/admin-workflow.png)
 - [Cache hit](docs/evidence/cache-hit.png)
-- [Cache hit and refresh](docs/evidence/cache-invalidation.png)
+- [Post-approval cache invalidation](docs/evidence/cache-invalidation.png)
 - [Git commit graph](docs/evidence/git-history.png)
 - [Sanitized application logs](docs/evidence/logs.png)
 - [Demo video](docs/evidence/leaveflow-demo.mp4)
 - [Pytest output](docs/evidence/test-results.txt)
 
+Recreate the evidence with Google Chrome or Chromium installed:
+
+```bash
+pip install -r requirements-dev.txt
+playwright install ffmpeg
+python scripts/capture_evidence.py
+```
+
+The capture script starts both apps on temporary ports, uses a disposable SQLite database and random demo passwords, and writes only synthetic evidence under `docs/evidence/`. It does not read or modify `.env` or the normal development database.
+
 ## Additional Work Beyond the Assignment
 
 - Compact dynamic-island-style status indicator that expands after request submissions and decisions.
-- Animated CSS paper-plane, request-note, and approval-themed artwork, with reduced-motion support and responsive layout.
+- Animated CSS paper-plane and request-note artwork, an approval confetti burst, reduced-motion support, and responsive layout.
 - Safe DOM rendering with jQuery `.text()` for API-provided values, duplicate-submit prevention, status filters, and loading/success/error feedback.
 - Explicit cache hit/miss response headers and a repeatable cache invalidation test.
 - JSON event logs for both Flask processes and a local account initializer that never stores demo credentials in source control.

@@ -159,6 +159,7 @@ def main():
                 page.screenshot(
                     path=str(EVIDENCE / "employee-workflow.png"), full_page=True
                 )
+                page.wait_for_timeout(3800)
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.wait_for_timeout(300)
                 if page.evaluate("document.documentElement.scrollWidth > window.innerWidth"):
@@ -184,6 +185,7 @@ def main():
                 ).click()
                 page.locator(".status-approved").wait_for(timeout=15000)
                 page.locator("#cache-indicator").filter(has_text="CACHE MISS").wait_for()
+                page.wait_for_timeout(250)
                 page.screenshot(
                     path=str(EVIDENCE / "admin-workflow.png"), full_page=True
                 )
