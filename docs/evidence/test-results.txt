@@ -1,0 +1,9 @@
+Final verification
+==================
+Command: .venv/bin/pytest -v
+Python: 3.8.10
+pytest: 8.3.5
+Collected: 21 tests
+Result: 21 passed in 11.96s
+
+Coverage includes API authentication and hashing; the two-table relationship; create, list, read, update and cancel; input/date validation; ownership and role denials; admin decisions and state transitions; cache hit/invalidation; and client redirects, CSRF, server-side token storage and logout.
