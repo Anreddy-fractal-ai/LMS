@@ -132,13 +132,17 @@ The checked-in evidence folder contains the actual browser captures, sanitized l
 
 ![Administrator list refreshed after the decision](docs/evidence/cache-invalidation.png)
 
-**Committed Git history**
+**Git log graph, captured from the terminal**
 
-![Git milestone graph](docs/evidence/git-history.png)
+![Terminal screenshot of git log --graph](docs/evidence/git-history-terminal.png)
 
 **Sanitized structured application logs**
 
 ![JSON application event logs](docs/evidence/logs.png)
+
+**Pytest run, captured from the terminal**
+
+![Terminal screenshot of the verbose pytest run showing 21 passing cases](docs/evidence/pytest-terminal.png)
 
 **Workflow video:** [Watch the employee-to-admin demo](docs/evidence/leaveflow-demo.webm)
 
